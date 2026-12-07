@@ -177,15 +177,33 @@ function HomeOld({D,go,set}){
  <div class="h2">Recent Transactions<button onClick=${()=>go('records')}>View All ›</button></div>
  <div class="card">${recent.length?recent.map(t=>html`<${TxRow} key=${t.id} t=${t} D=${D} onClick=${()=>go(t.type,{edit:t})}/>`):html`<div class="sm">No transactions yet ♡</div>`}</div></div>`}
 
+function loadTess(){return window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function prepImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+function parseReceipt(t){
+ const L=t.split('\n').map(x=>x.trim()).filter(Boolean),NUM=/\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2}/g,val=s=>parseFloat(s.replace(/,/g,''));
+ let amt=null;
+ for(const l of L){if(/total|jumlah|amount\s*due|grand/i.test(l)&&!/sub\s*-?\s*total/i.test(l)){const m=l.match(NUM);if(m){const v=val(m[m.length-1]);if(v>0)amt=Math.max(amt||0,v)}}}
+ if(!amt){let mx=0;for(const l of L){if(/cash|tunai|change|baki|tender|rounding/i.test(l))continue;(l.match(NUM)||[]).forEach(x=>{const v=val(x);if(v>mx&&v<100000)mx=v})}amt=mx||null}
+ let date=null;const iso=t.match(/(\d{4})-(\d{2})-(\d{2})/),dm=t.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4}|\d{2})\b/);
+ if(iso){if(iso[0]<=TODAY)date=iso[0]}
+ else if(dm){let d=+dm[1],mo=+dm[2],y=+dm[3];if(y<100)y+=2000;if(d>=1&&d<=31&&mo>=1&&mo<=12){const x=y+'-'+pad(mo)+'-'+pad(d);if(x<=TODAY)date=x}}
+ let title='';for(const l of L.slice(0,6)){const lt=l.replace(/[^A-Za-z&' ]/g,'').trim();if(lt.length>=3&&lt.length>=0.6*l.length){title=lt.slice(0,30);break}}
+ return{amt,date,title}}
 function Form({type,D,set,go,edit,scan}){
  const cats=Object.keys(type==='in'?INC:EXP);
  const [f,setF]=useState(edit?{...edit,amt:String(edit.amt)}:{title:'',amt:'',cat:cats[0],wallet:D.wallets[0]?.id||'',date:TODAY});
  const u=(k,v)=>setF({...f,[k]:v});const [err,setErr]=useState('');
+ const [sb,setSb]=useState({busy:false,msg:''});
+ async function onFile(e){const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;setSb({busy:true,msg:'Getting ready… (first scan needs internet)'});
+  try{await loadTess();const img=await prepImg(file);const r=await Tesseract.recognize(img,'eng',{langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng/4.0.0_best_int',logger:m=>{if(m.status==='recognizing text')setSb({busy:true,msg:'Reading resit… '+Math.round(m.progress*100)+'%'})}});
+   const q=parseReceipt((r.data&&r.data.text)||'');setF(o=>({...o,...(q.amt?{amt:q.amt.toFixed(2)}:{}),...(q.title&&!o.title?{title:q.title}:{}),...(q.date?{date:q.date}:{})}));
+   setSb({busy:false,msg:q.amt?'Done ♡ Please check the details before saving.':'Could not find the total. Please type it in.'})}
+  catch(x){setSb({busy:false,msg:"Couldn't read the resit. Check your internet (first scan) or type the details below."})}}
  function save(){const a=R(parseFloat(f.amt));if(!(a>0))return setErr('Enter an amount above 0');if(!f.wallet)return setErr('Create a wallet first');
   const t={...f,amt:a,type,title:f.title.trim()||f.cat,id:edit?edit.id:uid()};
   set({...D,tx:edit?D.tx.map(x=>x.id===edit.id?t:x):[...D.tx,t]});go('home')}
  return html`<div><div class="h2">${edit?'Edit':'Add'} ${type==='in'?'Money In 🪙':'Money Out 🛍️'}</div><div class="card">
- ${scan&&html`<div class="sm" style=${{background:'var(--ll)',padding:8,borderRadius:12,marginBottom:8}}>🧾 Receipt scanning isn't available yet — type the details from your resit below.</div>`}
+ ${scan&&html`<div style=${{background:'var(--ll)',padding:8,borderRadius:12,marginBottom:8}}>${sb.busy?html`<div class="sm b">${sb.msg}</div>`:html`<label class="btn" style=${{display:'block',textAlign:'center',cursor:'pointer',marginBottom:6}}>📸 Take / choose resit photo<input type="file" accept="image/*" style=${{display:'none'}} onChange=${onFile}/></label>`}${!sb.busy&&sb.msg&&html`<div class="sm">${sb.msg}</div>`}<div class="sm" style=${{opacity:.7,marginTop:4}}>🧾 The photo is read on your phone and is not saved. You can edit everything before saving.</div></div>`}
  <label>Amount (RM)</label><input type="number" inputMode="decimal" step="0.01" value=${f.amt} onInput=${e=>u('amt',e.target.value)} placeholder="0.00"/>
  <label>Title</label><input value=${f.title} onInput=${e=>u('title',e.target.value)} placeholder="e.g. Lunch"/>
  <label>Category</label><select value=${f.cat} onChange=${e=>u('cat',e.target.value)}>${cats.map(c=>html`<option key=${c}>${c}</option>`)}</select>

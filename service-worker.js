@@ -2,7 +2,7 @@
    Caches ONLY static app files (HTML, icons, pinned libraries, fonts).
    Financial data lives in localStorage and is never touched or cached here.
    Bump VERSION whenever you change any file so phones fetch the update. */
-var VERSION = 'bloom-v1';
+var VERSION = 'bloom-v2';
 var LOCAL = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 var REMOTE = [
   'https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js',
