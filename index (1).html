@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Bloom Wallet ♡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#DCC6F5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bloom Wallet">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--pl:#DCC6F5;--ll:#EDE3FA;--pa:#F7F1FC;--dp:#593477;--sp:#B99AD9;--pk:#F8C8D8;--gr:#C8E6C9;--ok:#2e8b4a;--no:#c2406e;color-scheme:light}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#EFE5FA}
+body{font-family:"Nunito","Quicksand","Trebuchet MS",system-ui,sans-serif;color:var(--dp)}
+#app{max-width:430px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg,var(--ll),var(--pa) 40%,#fff);position:relative;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 110px;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+.hdr{position:relative;height:150px}
+.hdr h1{font-size:30px;line-height:1;margin-top:34px;font-weight:800}
+.hdr p{font-size:12px;margin-top:8px}
+.ico{position:absolute;top:0;font-size:22px}
+.card{background:#fff;border:1.5px solid var(--pl);border-radius:20px;box-shadow:0 4px 12px #b99ad933;padding:12px;margin-bottom:12px}
+.bal{background:linear-gradient(135deg,var(--pl),var(--ll));padding:0;overflow:hidden}
+.bal .top{padding:14px;position:relative}
+.big{font-size:30px;font-weight:800;margin-top:4px}
+.split{display:flex;background:#fff9}
+.split>div{flex:1;display:flex;gap:8px;align-items:center;padding:12px}
+.circ{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px}
+.sm{font-size:12px}.b{font-weight:800}.in{color:var(--ok)}.out{color:var(--no)}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.qa button{background:linear-gradient(#fff,var(--ll));border:1.5px solid var(--pl);border-radius:16px;padding:10px 2px;font-size:12px;font-weight:700;box-shadow:0 3px 8px #b99ad933}
+.qa span,.wc span{display:block;font-size:28px}
+.h2{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 8px;font-size:17px;font-weight:800}
+.h2 button{font-size:12px;color:var(--sp);font-weight:700}
+.wg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.wc{background:var(--ll);border:1.5px solid var(--pl);border-radius:16px;padding:8px 2px;text-align:center;font-size:11px;font-weight:700}
+.wc small{display:block;font-size:10px;font-weight:600}
+.tx{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--ll)}
+.tx:last-child{border:0}
+.tx .e{width:38px;height:38px;border-radius:12px;background:var(--ll);display:grid;place-items:center;font-size:20px}
+.tx .m{flex:1;min-width:0}.tx .m div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;background:#fffd;backdrop-filter:blur(8px);border-top:1.5px solid var(--pl);border-radius:22px 22px 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;font-size:11px;padding:5px;border-radius:16px;opacity:.7}
+nav button.on{background:var(--pl);opacity:1;font-weight:800}
+nav i{display:block;font-style:normal;font-size:20px}
+input,select{width:100%;padding:10px 12px;border:1.5px solid var(--pl);border-radius:14px;background:var(--pa);margin:4px 0 10px;outline:0}
+label{font-size:12px;font-weight:800}
+.btn{background:var(--dp);color:#fff;border-radius:16px;padding:12px;width:100%;font-weight:800}
+.btn.g{background:var(--ll);color:var(--dp)}
+.chip{padding:6px 12px;border-radius:14px;background:var(--ll);font-size:12px;font-weight:700;margin-right:6px}
+.chip.on{background:var(--dp);color:#fff}
+.bar{height:10px;background:var(--ll);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sp);border-radius:8px}
+.x{font-size:11px;color:var(--no);padding:4px 8px}
+.fl{position:absolute;pointer-events:none;opacity:.6}
+.logo{width:62px;height:62px;border-radius:18px;background:var(--ll);border:1.5px solid var(--pl);box-shadow:0 3px 8px #b99ad944;font-size:12px;font-weight:800;line-height:1.1;color:var(--dp);flex:none}
+.ttl{font-size:24px;font-weight:800}
+.bell{width:46px;height:46px;border-radius:50%;background:var(--ll);font-size:22px;position:relative;flex:none}
+.dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:#f06292}
+.greet{margin-top:50px;position:relative;min-height:84px;background:linear-gradient(#fff9,var(--ll))}
+.greet svg{top:-52px!important;right:2px!important}
+.gt{font-size:24px;font-weight:800}
+.qa.g3{grid-template-columns:repeat(3,1fr)}
+.qa.g3 button{padding:14px 2px;border-radius:20px}
+.fab{flex:none!important;width:58px;height:58px;border-radius:50%!important;background:var(--sp);color:#fff;font-size:32px!important;margin-top:-30px;opacity:1!important;box-shadow:0 4px 12px #8d63b588;border:4px solid #fff!important}
+.deco{position:absolute;left:0;right:0;pointer-events:none;color:var(--sp);opacity:.45;display:flex;justify-content:space-between;padding:0 6px;font-size:26px;z-index:0}
+#app>div{position:relative;z-index:1}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal b{font-size:11px;opacity:.7}.cal button{aspect-ratio:1;border-radius:14px;font-size:13px;font-weight:700;position:relative;background:var(--pa)}.cal button.sel{background:var(--dp);color:#fff}.cal button.today{box-shadow:0 0 0 2px var(--sp) inset}.cal button i{position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#f06292}.cal button i.t{background:#6cc08a;margin-left:2px}
+.pl{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--ll)}.pl:last-child{border:0}.pl.done .t{text-decoration:line-through;opacity:.5}.ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--sp);font-size:15px;line-height:1;flex:none;color:#fff}.ck.on{background:var(--sp)}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}}
+body{font-family:"Fredoka","Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif}
+#app{background:radial-gradient(#fff9 2px,transparent 2.5px) 0 0/22px 22px,linear-gradient(180deg,#F3E6FF,#FDEBF4 55%,#fff)}
+.card{border:2.5px solid #fff;box-shadow:0 0 0 2px var(--pl),0 8px 16px #b99ad94d;border-radius:26px}
+.bal{background:linear-gradient(135deg,#E3CCFA,#FBD3E6)}
+.qa button{border:2.5px solid #fff;box-shadow:0 0 0 2px var(--pl),0 6px 12px #b99ad94d;border-radius:24px;transition:transform .15s}
+.qa button:active,.btn:active,.fab:active{transform:scale(.92)}
+.qa button:nth-child(1){background:linear-gradient(#fff,#FDE0EC)}.qa button:nth-child(2){background:linear-gradient(#fff,#E9DDFB)}.qa button:nth-child(3){background:linear-gradient(#fff,#DDF1E0)}.qa button:nth-child(4){background:linear-gradient(#fff,#FFF1D6)}.qa button:nth-child(5){background:linear-gradient(#fff,#DCEBFB)}.qa button:nth-child(6){background:linear-gradient(#fff,#FBE0D6)}
+.qa span{filter:drop-shadow(0 3px 2px #5934771f);animation:fl 3s ease-in-out infinite}
+.deco{opacity:.75}.deco span{animation:fl 4s ease-in-out infinite}.deco span:nth-child(2){animation-delay:.8s}.deco span:nth-child(3){animation-delay:1.6s}.deco span:nth-child(4){animation-delay:2.4s}
+.btn{border-radius:22px;background:linear-gradient(135deg,#9b6fc7,#d98ab8);box-shadow:0 4px 0 #7a4fa0}
+.btn.g{background:var(--ll);box-shadow:0 4px 0 var(--pl)}
+.chip{border:1.5px dashed var(--sp)}
+nav{border-radius:30px 30px 0 0;border-top:3px dotted var(--pl)}
+.ttl{background:linear-gradient(90deg,var(--dp),#c0589a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.greet:after{content:"✧ ⋆ ✧";position:absolute;left:14px;bottom:6px;font-size:12px;color:var(--sp)}
+.tx .e{border-radius:50%;background:#FDE9F2}
+input,select{border-radius:18px;border:2px dashed var(--pl)}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"></head><body><div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect}=React,html=htm.bind(React.createElement);
+const fmt=n=>'RM '+n.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dmy=d=>d.split('-').reverse().join('/');
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date(),TODAY=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate()),MON=TODAY.slice(0,7);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const EXP={Food:'☕',Transport:'🚗',Shopping:'🛍️',Bills:'🧾',Rent:'🏠',Other:'✨'},INC={Salary:'💼',Allowance:'🎁',Bonus:'🌸',Other:'✨'};
+const ICONS=['🧸','🐰','🍓','🌈','🎀','🛡️','💜','👛','🌷','⭐'];
+function seed(){
+ const w=[['Savings','🧸',800],['Daily','🎀',120.5],['Emergency','🛡️',500],['Personal','💜',1160]].map(x=>({id:uid(),name:x[0],icon:x[1],target:x[2]}));
+ const [S,D,E,P]=w.map(x=>x.id),d=n=>MON+'-'+pad(n);
+ const tx=[['in','Salary','Salary',3000,S,1],['in','Allowance','Allowance',200,P,5],['out','Rent','Rent',900,S,2],['out','Shopping','Shopping',300,P,3],['out','Bills','Bills',316.7,E,4],['out','Groceries','Food',72.3,D,5],['out','Grab','Transport',18.5,D,6],['out','Coffee','Food',12,D,6]].map(x=>({id:uid(),type:x[0],title:x[1],cat:x[2],amt:x[3],wallet:x[4],date:d(x[5])}));
+ w.forEach(x=>{const n=tx.filter(t=>t.wallet===x.id).reduce((a,t)=>a+(t.type==='in'?t.amt:-t.amt),0);x.open=Math.round((x.target-n)*100)/100;delete x.target});
+ return {wallets:w,tx,budgets:{Food:300,Transport:150,Shopping:300},hide:false};
+}
+function load(){try{const s=localStorage.getItem('bloom-v1');if(s){const d=JSON.parse(s);d.wallets.forEach(w=>{if(w.icon==='🐷')w.icon='🧸'});return d}}catch(e){}return seed()}
+const bal=(D,id)=>D.wallets.filter(w=>!id||w.id===id).reduce((a,w)=>a+w.open,0)+D.tx.filter(t=>!id||t.wallet===id).reduce((a,t)=>a+(t.type==='in'?t.amt:-t.amt),0);
+const sum=(L,ty)=>L.filter(t=>t.type===ty).reduce((a,t)=>a+t.amt,0);
+const R=n=>Math.round(n*100)/100;
+
+function BunnyV3({s}){return html`<svg width=${s||138} height=${s?s*.97:134} viewBox="0 -6 140 136" style=${s?{display:'block',margin:'0 auto'}:{position:'absolute',right:0,top:6}}>
+<defs><g id="bw"><ellipse cx="44" cy="26" rx="13" ry="32" transform="rotate(-8 44 26)"/><ellipse cx="96" cy="26" rx="13" ry="32" transform="rotate(8 96 26)"/><ellipse cx="70" cy="112" rx="36" ry="18"/><ellipse cx="70" cy="80" rx="52" ry="38"/><circle cx="22" cy="90" r="8"/><circle cx="118" cy="90" r="8"/><ellipse cx="52" cy="114" rx="12" ry="9"/><ellipse cx="88" cy="114" rx="12" ry="9"/></g></defs>
+<use href="#bw" fill="#fff" stroke="#DCC6F5" strokeWidth="6" strokeLinejoin="round"/><use href="#bw" fill="#fff"/>
+<ellipse cx="44" cy="28" rx="6.5" ry="24" fill="#F8C8D8" transform="rotate(-8 44 28)"/><ellipse cx="96" cy="28" rx="6.5" ry="24" fill="#F8C8D8" transform="rotate(8 96 28)"/>
+<path d="M47 80q6-8 12 0M81 80q6-8 12 0" stroke="#593477" strokeWidth="3" fill="none" strokeLinecap="round"/>
+<ellipse cx="36" cy="92" rx="10" ry="6.5" fill="#F8A9C4" opacity=".8"/><ellipse cx="104" cy="92" rx="10" ry="6.5" fill="#F8A9C4" opacity=".8"/>
+<ellipse cx="70" cy="88" rx="3.5" ry="2.6" fill="#F08DB0"/><path d="M70 90v2" stroke="#593477" strokeWidth="1.8" strokeLinecap="round"/><path d="M62 92q8 9 16 0z" fill="#F59AB8" stroke="#593477" strokeWidth="1.8" strokeLinejoin="round"/>
+<path d="M84 50l-17-9v19zM84 50l15-9v19z" fill="#CDB4EC" stroke="#9c76c4" strokeWidth="1.5" strokeLinejoin="round"/><circle cx="84" cy="50" r="5" fill="#9c76c4"/><circle cx="82.5" cy="48.5" r="1.5" fill="#fff" opacity=".7"/>
+<path d="M46 110v5M52 109v6M58 110v5M82 110v5M88 109v6M94 110v5" stroke="#DCC6F5" strokeWidth="1.6" strokeLinecap="round"/>
+<text x="122" y="24" fontSize="15" fill="#B99AD9">✦</text><text x="6" y="58" fontSize="12" fill="#F8C8D8">♡</text></svg>`}
+function BunnyV2(){return html`<svg width="138" height="128" viewBox="0 0 140 130" style=${{position:'absolute',right:0,top:6}}>
+<defs><g id="fur"><ellipse cx="44" cy="30" rx="15" ry="29" transform="rotate(-10 44 30)"/><ellipse cx="98" cy="34" rx="15" ry="28" transform="rotate(22 98 34)"/><ellipse cx="70" cy="108" rx="42" ry="20"/><ellipse cx="70" cy="78" rx="54" ry="40"/><circle cx="21" cy="88" r="10"/><circle cx="28" cy="102" r="9"/><circle cx="119" cy="88" r="10"/><circle cx="112" cy="102" r="9"/><circle cx="60" cy="40" r="7"/><circle cx="70" cy="38" r="8"/><circle cx="80" cy="40" r="7"/><ellipse cx="50" cy="112" rx="14" ry="11"/><ellipse cx="90" cy="112" rx="14" ry="11"/></g></defs>
+<use href="#fur" fill="#fff" stroke="#DCC6F5" strokeWidth="6" strokeLinejoin="round"/><use href="#fur" fill="#fff"/>
+<ellipse cx="44" cy="32" rx="7" ry="19" fill="#F8C8D8" transform="rotate(-10 44 32)"/><ellipse cx="98" cy="36" rx="7" ry="18" fill="#F8C8D8" transform="rotate(22 98 36)"/>
+<path d="M46 78q6-8 12 0M82 78q6-8 12 0" stroke="#593477" strokeWidth="3" fill="none" strokeLinecap="round"/>
+<ellipse cx="38" cy="90" rx="10" ry="6" fill="#F8A9C4" opacity=".75"/><ellipse cx="102" cy="90" rx="10" ry="6" fill="#F8A9C4" opacity=".75"/>
+<ellipse cx="70" cy="86" rx="4" ry="3" fill="#F08DB0"/><path d="M70 89v3M70 92q-5 5-9 1M70 92q5 5 9 1" stroke="#593477" strokeWidth="2" fill="none" strokeLinecap="round"/>
+<path d="M44 50l-16-9v19zM44 50l14-9v19z" fill="#B99AD9" stroke="#8d63b5" strokeWidth="1.5" strokeLinejoin="round"/><circle cx="44" cy="50" r="5" fill="#8d63b5"/>
+<path d="M44 106v6M50 105v7M56 106v6M84 106v6M90 105v7M96 106v6" stroke="#DCC6F5" strokeWidth="1.6" strokeLinecap="round"/>
+<g transform="translate(70 112)"><circle cx="0" cy="-6" r="4.5" fill="#B99AD9"/><circle cx="6" cy="-1" r="4.5" fill="#B99AD9"/><circle cx="-6" cy="-1" r="4.5" fill="#B99AD9"/><circle cx="3" cy="6" r="4.5" fill="#B99AD9"/><circle cx="-3" cy="6" r="4.5" fill="#B99AD9"/><circle r="3.5" fill="#FFE08A"/></g>
+<text x="122" y="30" fontSize="15" fill="#B99AD9">✦</text><text x="8" y="60" fontSize="12" fill="#F8C8D8">♡</text></svg>`}
+function Bunny(){return html`<svg width="130" height="120" viewBox="0 0 130 120" style=${{position:'absolute',right:0,top:6}}>
+<ellipse cx="42" cy="26" rx="11" ry="26" fill="#fff" stroke="#DCC6F5" strokeWidth="2"/><ellipse cx="42" cy="28" rx="5" ry="17" fill="#F8C8D8"/>
+<ellipse cx="82" cy="26" rx="11" ry="26" fill="#fff" stroke="#DCC6F5" strokeWidth="2" transform="rotate(12 82 26)"/><ellipse cx="82" cy="28" rx="5" ry="17" fill="#F8C8D8" transform="rotate(12 82 28)"/>
+<ellipse cx="62" cy="75" rx="48" ry="38" fill="#fff" stroke="#DCC6F5" strokeWidth="2"/>
+<path d="M44 72q5-6 10 0M72 72q5-6 10 0" stroke="#593477" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+<circle cx="38" cy="82" r="7" fill="#F8C8D8" opacity=".8"/><circle cx="88" cy="82" r="7" fill="#F8C8D8" opacity=".8"/>
+<path d="M58 82q5 5 10 0" stroke="#593477" strokeWidth="2" fill="none" strokeLinecap="round"/>
+<path d="M92 48l16-9v22zM92 48l-14-9v22z" fill="#B99AD9" transform="translate(-6 0)"/><circle cx="86" cy="49" r="5" fill="#593477"/></svg>`}
+const Flowers=()=>html`<div class="fl" style=${{left:6,top:62,fontSize:26}}>🪻🪻<br/>🌿</div>`;
+
+function TxRow({t,D,onClick}){const w=D.wallets.find(x=>x.id===t.wallet);const ic=(t.type==='in'?INC:EXP)[t.cat]||'✨';
+ return html`<div class="tx" onClick=${onClick}><div class="e">${ic}</div><div class="m"><div class="b">${t.title}</div><div class="sm" style=${{opacity:.7}}>${dmy(t.date)} · ${w?w.name:'—'}</div></div><div class=${'b '+(t.type==='in'?'in':'out')}>${t.type==='in'?'+':'-'} ${fmt(t.amt)}</div></div>`}
+
+function Confirm({label,onYes}){const [s,set]=useState(0);return s?html`<button class="x b" onClick=${onYes}>Sure? Tap to confirm</button>`:html`<button class="x" onClick=${()=>{set(1);setTimeout(()=>set(0),3000)}}>${label}</button>`}
+
+function Deco(){return html`<div>${[[10,'✿','❀'],[260,'❀','✿'],[520,'✿','❀'],[800,'❀','✿']].map(([t,a,b])=>html`<div class="deco" key=${t} style=${{top:t}}><span>${a}</span><span>♡</span><span>${b}</span><span>✧</span></div>`)}</div>`}
+function Home({D,go,set}){
+ const tin=sum(D.tx,'in'),tout=sum(D.tx,'out'),total=bal(D);
+ const hid=v=>D.hide?'RM ••••':v;
+ const recent=[...D.tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2);
+ return html`<div>
+ <div class="row"><button class="logo" onClick=${()=>go('settings')}><div style=${{fontSize:26}}>🌷</div>Bloom<br/>Wallet</button><div style=${{flex:1}}><div class="ttl">Bloom Wallet ♡</div><div class="sm">Plan Today, Live Better ♡</div></div><button class="bell" onClick=${()=>go('records')}>🔔<b class="dot"></b></button></div>
+ <div class="card greet"><div class="gt" style=${{cursor:'pointer'}} onClick=${()=>go('settings')}>Hello, ${D.name||'Naina'}! ♡ <span style=${{fontSize:14,opacity:.6}}>✎</span></div><div class="sm" style=${{marginTop:4}}>You're doing great today!</div><${Bunny}/></div>
+ <div class="card bal"><div class="top row"><span style=${{fontSize:56}}>👛</span><div><div class="sm b">Total Balance ♡</div><div class="big">${hid(fmt(total))}</div></div><button style=${{position:'absolute',right:12,top:10,fontSize:22}} onClick=${()=>set({...D,hide:!D.hide})}>${D.hide?'🙈':'👁️'}</button></div>
+ <div class="split"><div><div class="circ" style=${{background:'var(--gr)',color:'#fff'}}>↑</div><div class="sm b">Money In<div style=${{fontSize:15}}>${hid(fmt(tin))}</div></div></div><div><div class="circ" style=${{background:'var(--pk)',color:'#fff'}}>↓</div><div class="sm b">Money Out<div style=${{fontSize:15}}>${hid(fmt(tout))}</div></div></div></div></div>
+ <div class="qa g3">${[['in','🪙','Money In'],['out','🛍️','Money Out'],['wallets','👛','My Wallets'],['scan','📸','Scan Resit'],['records','📒','Records'],['planner','📅','Planner']].map(([p,i,l])=>html`<button key=${p} onClick=${()=>p==='scan'?go('out',{scan:1}):go(p)}><span>${i}</span>${l}</button>`)}</div>
+ <div class="card"><div class="h2" style=${{marginTop:0}}><span>🕒 Recent Transactions</span><button onClick=${()=>go('records')}>View All ›</button></div>${recent.length?recent.map(t=>html`<${TxRow} key=${t.id} t=${t} D=${D} onClick=${()=>go(t.type,{edit:t})}/>`):html`<div class="sm">No transactions yet ♡</div>`}</div></div>`}
+function HomeOld({D,go,set}){
+ const m=D.tx.filter(t=>t.date.startsWith(MON)),tin=sum(D.tx,'in'),tout=sum(D.tx,'out'),total=bal(D);
+ const hid=v=>D.hide?'RM ••••':v;
+ const recent=[...D.tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+ const net=sum(m,'in')-sum(m,'out');
+ return html`<div>
+ <div class="hdr"><button class="ico" style=${{left:2}} onClick=${()=>go('settings')}>⚙️</button><button class="ico" style=${{right:4}} onClick=${()=>go('records')}>🔔</button><${Flowers}/><${Bunny}/>
+ <div style=${{position:'absolute',left:46,top:6}}><h1>Bloom<br/>Wallet ♡</h1><p>Plan Today, Live Better ♡</p></div></div>
+ <div class="card bal"><div class="top"><div class="row sm b">Total Balance <button onClick=${()=>set({...D,hide:!D.hide})}>${D.hide?'🙈':'👁️'}</button></div><div class="big">${hid(fmt(total))}</div><div style=${{position:'absolute',right:14,top:8,fontSize:46}}>👛</div></div>
+ <div class="split"><div><div class="circ" style=${{background:'var(--gr)',color:'#fff'}}>↑</div><div class="sm b">Money In<div class="in">${hid(fmt(tin))}</div></div></div><div><div class="circ" style=${{background:'var(--pk)',color:'#fff'}}>↓</div><div class="sm b">Money Out<div class="out">${hid(fmt(tout))}</div></div></div></div></div>
+ <div class="card row sp"><div class="row"><span style=${{fontSize:30}}>🗓️</span><div class="sm b">This Month<div style=${{fontSize:18}} class=${net>=0?'in':'out'}>${net>=0?'+':'-'} ${fmt(Math.abs(net))}</div></div></div><svg width="50" height="36"><rect x="2" y="22" width="9" height="12" rx="2" fill="#DCC6F5"/><rect x="16" y="14" width="9" height="20" rx="2" fill="#B99AD9"/><rect x="30" y="4" width="9" height="30" rx="2" fill="#8d63b5"/></svg></div>
+ <div class="qa"><button onClick=${()=>go('in')}><span>🐷</span>Money In</button><button onClick=${()=>go('out')}><span>🛍️</span>Money Out</button><button onClick=${()=>go('wallets')}><span>👛</span>My Wallets</button><button onClick=${()=>go('out',{scan:1})}><span>🧾</span>Scan Resit</button></div>
+ <div class="h2">My Wallets<button onClick=${()=>go('wallets')}>View All ›</button></div>
+ <div class="wg">${D.wallets.slice(0,4).map(w=>html`<div class="wc" key=${w.id}><span>${w.icon}</span>${w.name}<small>${hid(fmt(bal(D,w.id)))}</small></div>`)}</div>
+ <div class="h2">Recent Transactions<button onClick=${()=>go('records')}>View All ›</button></div>
+ <div class="card">${recent.length?recent.map(t=>html`<${TxRow} key=${t.id} t=${t} D=${D} onClick=${()=>go(t.type,{edit:t})}/>`):html`<div class="sm">No transactions yet ♡</div>`}</div></div>`}
+
+function Form({type,D,set,go,edit,scan}){
+ const cats=Object.keys(type==='in'?INC:EXP);
+ const [f,setF]=useState(edit?{...edit,amt:String(edit.amt)}:{title:'',amt:'',cat:cats[0],wallet:D.wallets[0]?.id||'',date:TODAY});
+ const u=(k,v)=>setF({...f,[k]:v});const [err,setErr]=useState('');
+ function save(){const a=R(parseFloat(f.amt));if(!(a>0))return setErr('Enter an amount above 0');if(!f.wallet)return setErr('Create a wallet first');
+  const t={...f,amt:a,type,title:f.title.trim()||f.cat,id:edit?edit.id:uid()};
+  set({...D,tx:edit?D.tx.map(x=>x.id===edit.id?t:x):[...D.tx,t]});go('home')}
+ return html`<div><div class="h2">${edit?'Edit':'Add'} ${type==='in'?'Money In 🪙':'Money Out 🛍️'}</div><div class="card">
+ ${scan&&html`<div class="sm" style=${{background:'var(--ll)',padding:8,borderRadius:12,marginBottom:8}}>🧾 Receipt scanning isn't available yet — type the details from your resit below.</div>`}
+ <label>Amount (RM)</label><input type="number" inputMode="decimal" step="0.01" value=${f.amt} onInput=${e=>u('amt',e.target.value)} placeholder="0.00"/>
+ <label>Title</label><input value=${f.title} onInput=${e=>u('title',e.target.value)} placeholder="e.g. Lunch"/>
+ <label>Category</label><select value=${f.cat} onChange=${e=>u('cat',e.target.value)}>${cats.map(c=>html`<option key=${c}>${c}</option>`)}</select>
+ <label>Wallet</label><select value=${f.wallet} onChange=${e=>u('wallet',e.target.value)}>${D.wallets.map(w=>html`<option key=${w.id} value=${w.id}>${w.icon} ${w.name}</option>`)}</select>
+ <label>Date (DD/MM/YYYY)</label><input type="date" value=${f.date} onInput=${e=>u('date',e.target.value)}/>
+ <div class="sm out" style=${{marginBottom:8}}>${err}</div>
+ <button class="btn" onClick=${save}>Save ♡</button>
+ ${edit&&html`<div style=${{textAlign:'center',marginTop:6}}><${Confirm} label="Delete transaction" onYes=${()=>{set({...D,tx:D.tx.filter(x=>x.id!==edit.id)});go('home')}}/></div>`}</div></div>`}
+
+function Planner({D,set}){
+ const plans=D.plans||[];
+ const [sel,setSel]=useState(TODAY),[mon,setMon]=useState(MON),[f,setF]=useState({title:'',type:'task',amt:'',wallet:D.wallets[0]?.id||''}),[err,setErr]=useState('');
+ const [y,m]=mon.split('-').map(Number),first=(new Date(y,m-1,1).getDay()+6)%7,days=new Date(y,m,0).getDate();
+ const shift=n=>{const d=new Date(y,m-1+n,1);setMon(d.getFullYear()+'-'+pad(d.getMonth()+1))};
+ const iso=d=>mon+'-'+pad(d);
+ const dayP=plans.filter(p=>p.date===sel).sort((a,b)=>a.done-b.done),dayT=D.tx.filter(t=>t.date===sel);
+ const left=plans.filter(p=>p.date.startsWith(mon)&&!p.done).length;
+ const upd=pl=>set({...D,plans:pl});
+ function add(){const t=f.title.trim();if(!t)return setErr('Enter a title');const a=R(parseFloat(f.amt)||0);if(f.type==='bill'&&!(a>0))return setErr('Enter the bill amount');setErr('');upd([...plans,{id:uid(),title:t,date:sel,type:f.type,amt:f.type==='bill'?a:0,wallet:f.wallet,done:false}]);setF({...f,title:'',amt:''})}
+ function pay(p){const w=D.wallets.find(x=>x.id===p.wallet)||D.wallets[0];if(!w)return setErr('Create a wallet first');set({...D,tx:[...D.tx,{id:uid(),type:'out',title:p.title,cat:'Bills',amt:p.amt,wallet:w.id,date:TODAY}],plans:plans.map(x=>x.id===p.id?{...x,done:true}:x)})}
+ return html`<div><div class="h2">Planner 📅</div>
+ <div class="card"><div class="row sp" style=${{marginBottom:8}}><button class="chip" onClick=${()=>shift(-1)}>‹</button><div class="b">${new Date(y,m-1,1).toLocaleString('en',{month:'long'})} ${y} <span class="sm">· ${left} left</span></div><button class="chip" onClick=${()=>shift(1)}>›</button></div>
+ <div class="cal">${['M','T','W','T','F','S','S'].map((d,i)=>html`<b key=${i}>${d}</b>`)}${Array.from({length:first}).map((_,i)=>html`<span key=${'e'+i}></span>`)}${Array.from({length:days},(_,i)=>{const d=iso(i+1);return html`<button key=${d} class=${(sel===d?'sel ':'')+(d===TODAY?'today':'')} onClick=${()=>setSel(d)}>${i+1}${plans.some(p=>p.date===d)&&html`<i/>`}</button>`})}</div></div>
+ <div class="card"><div class="b" style=${{marginBottom:6}}>${dmy(sel)}${sel===TODAY?' · Today':''}</div>
+ ${dayP.length?dayP.map(p=>html`<div class=${'pl'+(p.done?' done':'')} key=${p.id}>
+ <button class=${'ck'+(p.done?' on':'')} onClick=${()=>p.type==='bill'?(!p.done&&pay(p)):upd(plans.map(x=>x.id===p.id?{...x,done:!x.done}:x))}>${p.done?'✓':''}</button>
+ <div style=${{flex:1,minWidth:0}}><div class="b t">${p.type==='bill'?'🧾':'🌸'} ${p.title}</div>${p.type==='bill'&&html`<div class="sm out">${fmt(p.amt)} ${p.done?'· Paid ✓ (added to Money Out)':'· tap the circle to pay'}</div>`}</div>
+ <${Confirm} label="✕" onYes=${()=>upd(plans.filter(x=>x.id!==p.id))}/></div>`):html`<div class="sm">Nothing planned for this day ♡</div>`}
+ ${dayT.length>0&&html`<div class="sm b" style=${{margin:'10px 0 2px'}}>Transactions on this day</div>`}${dayT.map(t=>html`<${TxRow} key=${t.id} t=${t} D=${D} onClick=${()=>{}}/>`)}</div>
+ <div class="card"><div class="b" style=${{marginBottom:6}}>Add to ${dmy(sel)} ✨</div>
+ <div style=${{marginBottom:8}}><button class=${'chip'+(f.type==='task'?' on':'')} onClick=${()=>setF({...f,type:'task'})}>🌸 Task</button><button class=${'chip'+(f.type==='bill'?' on':'')} onClick=${()=>setF({...f,type:'bill'})}>🧾 Bill reminder</button></div>
+ <input placeholder=${f.type==='bill'?'e.g. Electric bill':'e.g. Buy gift'} value=${f.title} onInput=${e=>setF({...f,title:e.target.value})}/>
+ ${f.type==='bill'&&html`<div><input type="number" step="0.01" placeholder="Amount (RM)" value=${f.amt} onInput=${e=>setF({...f,amt:e.target.value})}/><select value=${f.wallet} onChange=${e=>setF({...f,wallet:e.target.value})}>${D.wallets.map(w=>html`<option key=${w.id} value=${w.id}>${w.icon} Pay from ${w.name}</option>`)}</select></div>`}
+ <div class="sm out" style=${{marginBottom:6}}>${err}</div><button class="btn" onClick=${add}>Add to planner</button></div></div>`}
+function Wallets({D,set}){
+ const [f,setF]=useState({name:'',icon:ICONS[0],open:''});const [ed,setEd]=useState(null);
+ function add(){if(!f.name.trim())return;set({...D,wallets:[...D.wallets,{id:uid(),name:f.name.trim(),icon:f.icon,open:R(parseFloat(f.open)||0)}]});setF({name:'',icon:ICONS[0],open:''})}
+ return html`<div><div class="h2">My Wallets 👛</div>
+ ${D.wallets.map(w=>html`<div class="card row sp" key=${w.id}><div class="row"><span style=${{fontSize:30}}>${w.icon}</span>${ed===w.id?html`<input style=${{margin:0}} defaultValue=${w.name} onBlur=${e=>{set({...D,wallets:D.wallets.map(x=>x.id===w.id?{...x,name:e.target.value||x.name}:x)});setEd(null)}} autoFocus/>`:html`<div><div class="b">${w.name}</div><div class="sm">${fmt(bal(D,w.id))}</div></div>`}</div>
+ <div><button class="x" style=${{color:'var(--dp)'}} onClick=${()=>setEd(w.id)}>Rename</button>${D.tx.some(t=>t.wallet===w.id)?html`<span class="sm" title="Has transactions">🔒</span>`:html`<${Confirm} label="Delete" onYes=${()=>set({...D,wallets:D.wallets.filter(x=>x.id!==w.id)})}/>`}</div></div>`)}
+ <div class="sm" style=${{margin:'0 4px 10px',opacity:.7}}>🔒 Wallets with transactions can't be deleted — delete or move their transactions first.</div>
+ <div class="card"><div class="b" style=${{marginBottom:6}}>New wallet ✨</div><label>Name</label><input value=${f.name} onInput=${e=>setF({...f,name:e.target.value})}/><label>Icon</label><div style=${{margin:'4px 0 10px'}}>${ICONS.map(i=>html`<button key=${i} class=${'chip'+(f.icon===i?' on':'')} onClick=${()=>setF({...f,icon:i})}>${i}</button>`)}</div><label>Starting balance (RM)</label><input type="number" step="0.01" value=${f.open} onInput=${e=>setF({...f,open:e.target.value})}/><button class="btn" onClick=${add}>Add wallet</button></div></div>`}
+
+function Records({D,go}){
+ const [q,setQ]=useState(''),[ty,setTy]=useState('all'),[mo,setMo]=useState(''),[cat,setCat]=useState('all'),[wl,setWl]=useState('all');
+ const L=[...D.tx].filter(t=>(ty==='all'||t.type===ty)&&(!mo||t.date.startsWith(mo))&&(cat==='all'||t.cat===cat)&&(wl==='all'||t.wallet===wl)&&(t.title+t.cat).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date));
+ const cats=[...new Set([...Object.keys(EXP),...Object.keys(INC)])];
+ return html`<div><div class="h2">Records 📒</div><div class="card"><input placeholder="🔍 Search transactions" value=${q} onInput=${e=>setQ(e.target.value)} style=${{marginTop:0}}/>
+ <div style=${{marginBottom:8}}>${['all','in','out'].map(x=>html`<button key=${x} class=${'chip'+(ty===x?' on':'')} onClick=${()=>setTy(x)}>${x==='all'?'All':x==='in'?'Money In':'Money Out'}</button>`)}</div>
+ <div class="row"><select value=${cat} onChange=${e=>setCat(e.target.value)}><option value="all">All categories</option>${cats.map(c=>html`<option key=${c}>${c}</option>`)}</select><select value=${wl} onChange=${e=>setWl(e.target.value)}><option value="all">All wallets</option>${D.wallets.map(w=>html`<option key=${w.id} value=${w.id}>${w.name}</option>`)}</select></div>
+ <label>Month</label><input type="month" value=${mo} onInput=${e=>setMo(e.target.value)} style=${{marginBottom:0}}/></div>
+ <div class="sm b" style=${{margin:'0 4px 6px'}}>${L.length} records · In ${fmt(sum(L,'in'))} · Out ${fmt(sum(L,'out'))}</div>
+ <div class="card">${L.length?L.map(t=>html`<${TxRow} key=${t.id} t=${t} D=${D} onClick=${()=>go(t.type,{edit:t})}/>`):html`<div class="sm">Nothing found ♡</div>`}</div></div>`}
+
+function Reports({D}){
+ const [mo,setMo]=useState(MON);const L=D.tx.filter(t=>t.date.startsWith(mo));
+ const ex=L.filter(t=>t.type==='out'),by={};ex.forEach(t=>by[t.cat]=(by[t.cat]||0)+t.amt);
+ const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]),tot=sum(L,'out');
+ const ms=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),k=d.getFullYear()+'-'+pad(d.getMonth()+1),l=D.tx.filter(t=>t.date.startsWith(k));ms.push({k,l:d.toLocaleString('en',{month:'short'}),i:sum(l,'in'),o:sum(l,'out')})}
+ const mx=Math.max(1,...ms.map(m=>Math.max(m.i,m.o)));
+ return html`<div><div class="h2">Reports 📊</div><div class="card"><label>Month</label><input type="month" value=${mo} onInput=${e=>setMo(e.target.value||MON)} style=${{marginBottom:0}}/>
+ <div class="row sp" style=${{marginTop:12}}><div class="sm b">Money In<div class="in">${fmt(sum(L,'in'))}</div></div><div class="sm b">Money Out<div class="out">${fmt(tot)}</div></div><div class="sm b">Savings<div>${fmt(sum(L,'in')-tot)}</div></div></div></div>
+ <div class="card"><div class="b" style=${{marginBottom:8}}>Spending by category</div>${rows.length?rows.map(([c,v])=>html`<div key=${c} style=${{marginBottom:8}}><div class="row sp sm b"><span>${EXP[c]||'✨'} ${c}</span><span>${fmt(v)} · ${Math.round(v/tot*100)}%</span></div><div class="bar"><i style=${{width:v/tot*100+'%'}}></i></div></div>`):html`<div class="sm">No expenses this month</div>`}</div>
+ <div class="card"><div class="b" style=${{marginBottom:8}}>Last 6 months</div><svg viewBox="0 0 300 130" width="100%">${ms.map((m,i)=>html`<g key=${m.k}><rect x=${i*50+8} y=${100-m.i/mx*95} width="16" height=${m.i/mx*95} rx="4" fill="#C8E6C9"/><rect x=${i*50+26} y=${100-m.o/mx*95} width="16" height=${m.o/mx*95} rx="4" fill="#F8C8D8"/><text x=${i*50+25} y="118" fontSize="11" textAnchor="middle" fill="#593477">${m.l}</text></g>`)}</svg><div class="sm"><span class="in">■ In</span> &nbsp; <span class="out">■ Out</span></div></div></div>`}
+
+function Budget({D,set}){
+ const m=D.tx.filter(t=>t.date.startsWith(MON)&&t.type==='out');
+ return html`<div><div class="h2">Budget Tracker 🎯</div><div class="sm" style=${{margin:'0 4px 8px'}}>Monthly limits for ${MON.split('-').reverse().join('/')}. Leave blank for no limit.</div>
+ ${Object.keys(EXP).map(c=>{const spent=sum(m.filter(t=>t.cat===c),'out'),lim=D.budgets[c]||0,p=lim?Math.min(100,spent/lim*100):0;
+ return html`<div class="card" key=${c}><div class="row sp"><div class="b">${EXP[c]} ${c}</div><input type="number" style=${{width:110,margin:0,padding:6}} placeholder="Limit" value=${lim||''} onInput=${e=>{const b={...D.budgets};const v=parseFloat(e.target.value);if(v>0)b[c]=v;else delete b[c];set({...D,budgets:b})}}/></div>
+ <div class="bar" style=${{margin:'8px 0 4px'}}><i style=${{width:p+'%',background:spent>lim&&lim?'#e58aa8':'var(--sp)'}}></i></div><div class="sm b ${spent>lim&&lim?'out':''}">${fmt(spent)} spent${lim?' of '+fmt(lim)+(spent>lim?' — over budget!':' · '+fmt(lim-spent)+' left'):''}</div></div>`})}</div>`}
+
+function Profile({D,set}){
+ const [n,setN]=useState(D.name||'Naina'),[ok,setOk]=useState(0);const clean=n.trim().slice(0,20);
+ function save(){if(!clean)return;set({...D,name:clean});setN(clean);setOk(1);setTimeout(()=>setOk(0),2500)}
+ return html`<div class="card"><div class="b" style=${{marginBottom:6}}>👤 Profile Settings</div><label>Your preferred name</label><input value=${n} maxLength="20" placeholder="e.g. Sarah" onInput=${e=>setN(e.target.value)} onKeyDown=${e=>e.key==='Enter'&&save()} style=${{marginBottom:6}}/>
+ <div class="sm" style=${{marginBottom:10}}>Preview: <span class="b">Hello, ${clean||'…'}! ♡</span></div>
+ <button class="btn" onClick=${save} style=${{opacity:clean?1:.5}}>Save name</button>
+ <div class="sm b in" style=${{textAlign:'center',marginTop:8,minHeight:16}}>${ok?'Saved! Your greeting is updated ♡':!clean?'Please enter a name':''}</div></div>`}
+function Settings({D,set,go}){return html`<div><div class="h2">Settings ⚙️</div>
+ <${Profile} D=${D} set=${set}/>
+ <div class="card row sp"><div class="b">Hide balances</div><button class=${'chip'+(D.hide?' on':'')} onClick=${()=>set({...D,hide:!D.hide})}>${D.hide?'On':'Off'}</button></div>
+ <div class="card"><div class="b">Manage</div><button class="btn g" style=${{margin:'8px 0'}} onClick=${()=>go('wallets')}>👛 My Wallets</button><button class="btn g" onClick=${()=>go('budget')}>🎯 Budget Tracker</button></div>
+ <div class="card"><div class="b">Data</div><div class="sm" style=${{margin:'4px 0 8px'}}>Everything is saved on this device only. Currency: RM · Dates: DD/MM/YYYY</div><${Confirm} label="Reset to sample data" onYes=${()=>{set({...seed(),name:D.name});go('home')}}/> <${Confirm} label="Erase everything" onYes=${()=>{set({wallets:[],tx:[],budgets:{},hide:false,name:D.name});go('home')}}/></div>
+ <div style=${{textAlign:'center'}} class="sm">Bloom Wallet ♡ Plan Today, Live Better</div></div>`}
+
+function More({go}){return html`<div><div class="h2">More ✨</div>${[['planner','📅 Planner'],['wallets','👛 My Wallets'],['budget','🎯 Budget Tracker'],['in','🪙 Money In'],['out','🛍️ Money Out'],['settings','⚙️ Settings']].map(([p,l])=>html`<button class="card b" key=${p} style=${{width:'100%',textAlign:'left',display:'block'}} onClick=${()=>go(p)}>${l}</button>`)}</div>`}
+
+function App(){
+ const [D,setD]=useState(load),[pg,setPg]=useState('home'),[x,setX]=useState({});
+ const set=d=>{setD(d);try{localStorage.setItem('bloom-v1',JSON.stringify(d))}catch(e){}};
+ const go=(p,e)=>{setPg(p);setX(e||{});window.scrollTo(0,0)};
+ const k=pg+(x.edit?x.edit.id:'');
+ const body=pg==='home'?html`<${Home} D=${D} go=${go} set=${set}/>`:pg==='in'||pg==='out'?html`<${Form} key=${k} type=${pg} D=${D} set=${set} go=${go} edit=${x.edit} scan=${x.scan}/>`:pg==='planner'?html`<${Planner} D=${D} set=${set} go=${go}/>`:pg==='wallets'?html`<${Wallets} D=${D} set=${set}/>`:pg==='records'?html`<${Records} D=${D} go=${go}/>`:pg==='reports'?html`<${Reports} D=${D}/>`:pg==='budget'?html`<${Budget} D=${D} set=${set}/>`:pg==='settings'?html`<${Settings} D=${D} set=${set} go=${go}/>`:html`<${More} go=${go}/>`;
+ const nav=[['home','🏠','Home'],['reports','📊','Reports'],['records','📋','Records'],['more','⋯','More']];
+ const act=['in','out','wallets','budget','settings','planner'].includes(pg)?'more':pg;
+ return html`<div><${Deco}/>${pg!=='home'&&html`<button class="b" onClick=${()=>go('home')} style=${{marginBottom:6}}>‹ Back</button>`}${body}
+ <nav>${nav.map(([p,i,l],n)=>html`<${React.Fragment} key=${p}>${n===2&&html`<button class="fab" onClick=${()=>go('out')}>＋</button>`}<button class=${act===p?'on':''} onClick=${()=>go(p)}><i>${i}</i>${l}</button><//>`)}</nav></div>`}
+ReactDOM.createRoot(document.getElementById('app')).render(html`<${App}/>`);
+</script><script>
+if('serviceWorker' in navigator&&!window.__bloomSW){window.__bloomSW=1;window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js').catch(function(){})})}
+</script></body></html>
